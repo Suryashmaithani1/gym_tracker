@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IronTrack • Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="topbar">
+      <div class="brand">Iron<span>Track</span></div>
+      <div class="user-pill">
+        <span>{{ user.username }}</span>
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+      </div>
+    </header>
+
+    <!-- ============ TAB 1: DASHBOARD ============ -->
+    <section id="tab-dashboard" class="tab-section active">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Protein Today</div>
+          <div class="stat-value"><span id="dash-protein">0</span>g</div>
+          <div class="item-meta" style="margin-bottom:6px;">Goal: <span id="goal-protein">{{ user.protein_goal }}</span>g</div>
+          <div class="progress-bar"><div id="bar-protein" class="progress-fill"></div></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Calories Today</div>
+          <div class="stat-value"><span id="dash-calories">0</span></div>
+          <div class="item-meta" style="margin-bottom:6px;">Goal: <span id="goal-calories">{{ user.calorie_goal }}</span> kcal</div>
+          <div class="progress-bar"><div id="bar-calories" class="progress-fill blue"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Log Body Stats (V-Taper)</span>
+          <span id="v-taper-ratio" class="badge" style="display:none;">Ratio: --</span>
+        </div>
+        <form id="stat-form">
+          <div class="form-row" style="grid-template-columns: 1fr 1fr 1fr;">
+            <div class="form-group">
+              <label>Weight (kg)</label>
+              <input type="number" step="0.1" id="stat-weight" placeholder="72.5" />
+            </div>
+            <div class="form-group">
+              <label>Shoulder (in)</label>
+              <input type="number" step="0.1" id="stat-shoulder" placeholder="46" />
+            </div>
+            <div class="form-group">
+              <label>Waist (in)</label>
+              <input type="number" step="0.1" id="stat-waist" placeholder="30" />
+            </div>
+          </div>
+          <button type="submit" class="btn">Save Stats</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Recent Body Stats</div>
+        <div id="stats-list"><div class="item-meta">Koi stats log nahi hue abhi.</div></div>
+      </div>
+    </section>
+
+    <!-- ============ TAB 2: WORKOUTS ============ -->
+    <section id="tab-workouts" class="tab-section">
+      <div class="card">
+        <div class="card-title">Log Workout Set</div>
+        <form id="workout-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Split</label>
+              <select id="w-split">
+                <option value="Push">Push</option>
+                <option value="Pull">Pull</option>
+                <option value="Legs">Legs</option>
+                <option value="Arms">Arms</option>
+                <option value="Upper">Upper</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Exercise</label>
+              <input type="text" id="w-exercise" placeholder="Bench Press" required />
+            </div>
+          </div>
+          <div class="form-row" style="grid-template-columns: 1fr 1fr 1fr;">
+            <div class="form-group">
+              <label>Sets</label>
+              <input type="number" id="w-sets" value="3" required />
+            </div>
+            <div class="form-group">
+              <label>Reps</label>
+              <input type="number" id="w-reps" value="10" required />
+            </div>
+            <div class="form-group">
+              <label>Weight (kg)</label>
+              <input type="number" step="0.5" id="w-weight" placeholder="60" required />
+            </div>
+          </div>
+          <button type="submit" class="btn">Add Workout</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Workout History</div>
+        <div id="workouts-list"><div class="item-meta">Aaj ka pehla set log kar!</div></div>
+      </div>
+    </section>
+
+    <!-- ============ TAB 3: DIET & MACROS ============ -->
+    <section id="tab-diet" class="tab-section">
+      <div class="card">
+        <div class="card-title">Quick Add Presets</div>
+        <div class="preset-grid">
+          <button class="preset-btn" onclick="quickAddMeal('Soya Chunks (50g)', 26, 172)">
+            <strong>Soya Chunks (50g)</strong><span>26g P • 172 kcal</span>
+          </button>
+          <button class="preset-btn" onclick="quickAddMeal('Whole Eggs (3)', 18, 215)">
+            <strong>Whole Eggs (3)</strong><span>18g P • 215 kcal</span>
+          </button>
+          <button class="preset-btn" onclick="quickAddMeal('Protein Oats (1 bowl)', 25, 380)">
+            <strong>Protein Oats</strong><span>25g P • 380 kcal</span>
+          </button>
+          <button class="preset-btn" onclick="quickAddMeal('Besan Chilla (2)', 14, 280)">
+            <strong>Besan Chilla (2)</strong><span>14g P • 280 kcal</span>
+          </button>
+          <button class="preset-btn" onclick="quickAddMeal('Roti (2)', 6, 200)">
+            <strong>Roti (2)</strong><span>6g P • 200 kcal</span>
+          </button>
+          <button class="preset-btn" onclick="quickAddMeal('Rice (100g raw)', 7, 360)">
+            <strong>Rice (100g raw)</strong><span>7g P • 360 kcal</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Add Custom Food</div>
+        <form id="meal-form">
+          <div class="form-group">
+            <label>Food Name</label>
+            <input type="text" id="m-name" placeholder="Paneer Bhurji (100g)" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Protein (g)</label>
+              <input type="number" step="0.1" id="m-protein" placeholder="18" required />
+            </div>
+            <div class="form-group">
+              <label>Calories</label>
+              <input type="number" id="m-calories" placeholder="265" required />
+            </div>
+          </div>
+          <button type="submit" class="btn">Add Meal</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Today's Meals</div>
+        <div id="meals-list"><div class="item-meta">Abhi tak koi meal add nahi ki.</div></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('dashboard', this)">
+      <span>📊</span><span>Dashboard</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('workouts', this)">
+      <span>🏋️</span><span>Workouts</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('diet', this)">

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up • IronTrack</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-logo">Iron<span>Track</span></div>
+      <p class="auth-sub">Account bana aur apna daily target set kar.</p>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, msg in messages %}
+          <div class="flash {{ category }}">{{ msg }}</div>
+        {% endfor %}
+      {% endwith %}
+
+      <form method="POST">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" name="username" placeholder="Suryash" required />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" name="password" placeholder="Strong password" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Protein Goal (g)</label>
+            <input type="number" name="protein_goal" value="140" required />
+          </div>
+          <div class="form-group">
+            <label>Calorie Goal</label>
+            <input type="number" name="calorie_goal" value="2400" required />
+          </div>
+        </div>
+        <button type="submit" class="btn">Create Account</button>
+      </form>
+
+      <div class="auth-link">
+        Pehle se account hai? <a href="{{ url_for('login') }}">Login</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
